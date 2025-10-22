@@ -1,24 +1,24 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-
-// ✅ Add Swagger (instead of AddOpenApi)
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
 {
-    // ✅ Enable Swagger + UI in development
+    // ✅ Enable middleware to serve Swagger JSON
     app.UseSwagger();
-    app.UseSwaggerUI();
+
+    // ✅ Enable middleware to serve Swagger UI
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "My API v1");
+        options.RoutePrefix = string.Empty; // Swagger UI at root (optional)
+    });
 }
-
-
 
 app.UseHttpsRedirection();
 

@@ -4,3 +4,9 @@
     build:
       context: .
       dockerfile: API/Authentication/API.Authentication/Dockerfile
+
+  serverapi:
+    image: serverapi
+    build:
+      context: .
+      dockerfile: ServerApi/Dockerfile

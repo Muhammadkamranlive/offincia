@@ -1,4 +1,4 @@
-namespace API.Authentication;
+namespace ServerApi;
 
 public class WeatherForecast
 {

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace API.Authentication.Controllers;
+namespace ServerApi.Controllers;
 
 [ApiController]
 [Route("[controller]")]
