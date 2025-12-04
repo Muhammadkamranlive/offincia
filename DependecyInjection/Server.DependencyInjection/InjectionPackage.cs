@@ -5,6 +5,11 @@ namespace Server.DependencyInjection
 {
     public static class InjectionPackage
     {
+        /// <summary>
+        /// Main method
+        /// </summary>
+        /// <param name="services"></param>
+        /// <returns></returns>
         public static IServiceCollection AddProjectDependencies(this IServiceCollection services)
         {
             var binPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
