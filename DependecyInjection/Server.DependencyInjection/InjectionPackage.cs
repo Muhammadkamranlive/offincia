@@ -21,7 +21,11 @@ namespace Server.DependencyInjection
 
             return services;
         }
-
+       /// <summary>
+       /// Register Repos
+       /// </summary>
+       /// <param name="services"></param>
+       /// <param name="assembly"></param>
         private static void RegisterRepositories(IServiceCollection services, Assembly assembly)
         {
             var repoTypes = assembly.GetTypes()
