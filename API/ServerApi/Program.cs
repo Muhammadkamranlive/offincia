@@ -1,8 +1,29 @@
+using Microsoft.EntityFrameworkCore;
+using Server.DependencyInjection;
+using Service.Database;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+// --------------------------------------------------
+//  CONNECTION STRING 
+// --------------------------------------------------
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+// --------------------------------------------------
+//  EF CORE DATABASE CONTEXT
+// --------------------------------------------------
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    options.UseSqlServer(connectionString);
+});
+
+// --------------------------------------------------
+//  AUTOMATIC DI SCANNING (Repositories + Services)
+// --------------------------------------------------
+builder.Services.AddProjectDependencies();
 
 var app = builder.Build();
 
